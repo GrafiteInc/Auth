@@ -3,6 +3,11 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 ----
 
+## [v1.4.0] - 2026-12-08
+
+### Feature
+- harden generated auth scaffolding
+
 ## [Unreleased]
 
 ### Security
