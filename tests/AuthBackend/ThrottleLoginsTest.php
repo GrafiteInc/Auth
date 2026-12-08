@@ -14,11 +14,8 @@ class ThrottleLoginsTest extends TestCase
     #[DataProvider('emailProvider')]
     public function it_can_generate_throttle_key(string $email, string $expectedEmail): void
     {
-        $throttle = $this->createMock(ThrottlesLogins::class);
-        $throttle->method('username')->willReturn('email');
-        $reflection = new \ReflectionClass($throttle);
-        $method = $reflection->getMethod('throttleKey');
-        $method->setAccessible(true);
+        $throttle = new ThrottlesLogins;
+        $method = (new \ReflectionClass($throttle))->getMethod('throttleKey');
 
         $request = $this->mock(Request::class);
         $request->expects('input')->with('email')->andReturn($email);

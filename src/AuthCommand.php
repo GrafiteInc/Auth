@@ -97,7 +97,7 @@ class AuthCommand extends Command
      */
     protected function exportBackend()
     {
-        $this->callSilent('auth:controllers');
+        $this->call('auth:controllers', ['--force' => $this->option('force')]);
 
         $controller = app_path('Http/Controllers/HomeController.php');
 
@@ -109,16 +109,25 @@ class AuthCommand extends Command
             file_put_contents($controller, $this->compileStub('controllers/HomeController.stub'));
         }
 
-        file_put_contents(
-            base_path('routes/web.php'),
-            $this->compileStub('routes.stub'),
-            FILE_APPEND
-        );
+        $this->exportRoutes();
+    }
 
-        copy(
-            __DIR__.'/stubs/migrations/2014_10_12_100000_create_password_resets_table.php',
-            base_path('database/migrations/2014_10_12_100000_create_password_resets_table.php')
-        );
+    /**
+     * Append the authentication routes to the web routes file, once.
+     *
+     * @return void
+     */
+    protected function exportRoutes()
+    {
+        $routes = base_path('routes/web.php');
+
+        if (file_exists($routes) && str_contains(file_get_contents($routes), 'GrafiteAuth::routes(')) {
+            $this->warn('The authentication routes already exist in [routes/web.php], skipping.');
+
+            return;
+        }
+
+        file_put_contents($routes, $this->compileStub('routes.stub'), FILE_APPEND);
     }
 
     /**

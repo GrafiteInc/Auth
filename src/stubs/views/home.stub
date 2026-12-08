@@ -10,6 +10,12 @@
             </div>
         @endif
 
+        @if (session('verified'))
+            <div>
+                {{ __('Your email address has been verified.') }}
+            </div>
+        @endif
+
         {{ __('You are logged in!') }}
     </div>
 @endsection

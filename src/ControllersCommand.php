@@ -14,7 +14,7 @@ class ControllersCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'auth:controllers';
+    protected $signature = 'auth:controllers {--force : Overwrite existing controllers}';
 
     /**
      * The console command description.
@@ -38,12 +38,18 @@ class ControllersCommand extends Command
 
         collect($filesystem->allFiles(__DIR__.'/stubs/auth-controllers'))
             ->each(function (SplFileInfo $file) use ($filesystem) {
-                $filesystem->copy(
-                    $file->getPathname(),
-                    app_path('Http/Controllers/Auth/'.Str::replaceLast('.stub', '.php', $file->getFilename()))
-                );
+                $name = Str::replaceLast('.stub', '.php', $file->getFilename());
+                $target = app_path('Http/Controllers/Auth/'.$name);
+
+                if ($filesystem->exists($target) && ! $this->option('force')) {
+                    $this->warn("The [{$name}] controller already exists. Use --force to overwrite it.");
+
+                    return;
+                }
+
+                $filesystem->copy($file->getPathname(), $target);
             });
 
-        $this->info('Authentication scaffolding generated successfully.');
+        $this->info('Authentication controllers generated successfully.');
     }
 }

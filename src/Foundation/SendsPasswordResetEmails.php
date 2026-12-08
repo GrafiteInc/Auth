@@ -22,6 +22,10 @@ trait SendsPasswordResetEmails
     /**
      * Send a reset link to the given user.
      *
+     * Unlike laravel/ui, unknown emails and per-user broker throttling receive
+     * the same response as a successful send, so this endpoint cannot be used
+     * to discover which email addresses have accounts.
+     *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\JsonResponse
      */
@@ -36,9 +40,27 @@ trait SendsPasswordResetEmails
             $this->credentials($request)
         );
 
+        if (in_array($response, $this->concealedResetLinkResponses(), true)) {
+            $response = Password::RESET_LINK_SENT;
+        }
+
         return $response == Password::RESET_LINK_SENT
                     ? $this->sendResetLinkResponse($request, $response)
                     : $this->sendResetLinkFailedResponse($request, $response);
+    }
+
+    /**
+     * Broker responses that would reveal whether an account exists, and are
+     * therefore reported to the user as a successful send.
+     *
+     * @return array
+     */
+    protected function concealedResetLinkResponses()
+    {
+        return [
+            Password::INVALID_USER,
+            Password::RESET_THROTTLED,
+        ];
     }
 
     /**

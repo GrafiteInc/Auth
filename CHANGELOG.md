@@ -3,6 +3,27 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 ----
 
+## [Unreleased]
+
+### Security
+- Forgot-password no longer reveals whether an email has an account (unknown emails and per-user broker throttling get the standard "link sent" response)
+- Rate limit password reset link requests and password confirmation in the generated controllers
+- Add `guest` middleware to the forgot/reset password controllers
+- Password confirmation uses the default guard instead of a hardcoded `web` guard
+
+### Fixed
+- `make:auth` no longer appends duplicate routes when run more than once
+- `auth:controllers` no longer silently overwrites existing controllers (use `--force`)
+- Removed the obsolete `password_resets` migration (Laravel 11+ ships `password_reset_tokens`)
+- Layout uses Vite instead of Mix-era `js/app.js` / `css/app.css` assets
+- Broken markup in the confirm password view; leftover Bootstrap classes in views
+- Home view shows the email verified message
+
+### Chore
+- README updated for current requirements and usage
+- CI runs PHP 8.2–8.4 against Laravel 11, 12 and 13
+- PHPUnit 11 and 12 support; tests for password reset, confirmation, verification, routes and commands
+
 ## [v1.3.0] - 2026-11-02
 
 ### Feat(auth)
