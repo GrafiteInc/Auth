@@ -3,6 +3,14 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 ----
 
+## [Unreleased]
+
+### Removed
+- Laravel 11 support (end of life; every release now has open security advisories, which Composer blocks). Laravel 11 apps can stay on v1.4.0.
+
+### Chore
+- CI runs PHP 8.2–8.4 against Laravel 12 and 13
+
 ## [v1.4.0] - 2026-12-08
 
 ### Feature

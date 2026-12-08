@@ -15,13 +15,13 @@ Auth gives you the classic `laravel/ui` authentication backend (login, registrat
 ## Requirements
 
 1. PHP 8.2+
-2. Laravel 11, 12 or 13
+2. Laravel 12 or 13
 
 ## Compatibility and Support
 
 | Laravel Version | Package Tag | Supported |
 |-----------------|-------------|-----------|
-| ^11.x - ^13.x | 1.x | yes |
+| ^12.x - ^13.x | 1.x | yes |
 
 ### Installation
 
